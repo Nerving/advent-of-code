@@ -3,18 +3,20 @@ use std::collections::HashSet;
 
 const INPUT: &str = include_str!("../../inputs/day04.txt");
 
-// assumes rectangular input
-
 fn main() {
     let input: Vec<&str> = INPUT.lines().collect();
 
-    let mut min_instructions = 0;
+    let mut min_instructions_p1 = 0;
 
-    for line in input {
-        min_instructions += get_min_line_instructions(line);
+    for line in &input {
+        min_instructions_p1 += get_min_line_instructions(line);
     }
 
-    println!("Part 1\n-------\nMinimum instructions required:\n{min_instructions}\n\n");
+    println!("Part 1\n-------\nMinimum instructions required:\n{min_instructions_p1}\n\n");
+
+    let min_instructions_p2 = get_min_line_instructions(&input.concat());
+
+    println!("Part 2\n-------\nMinimum instructions required:\n{min_instructions_p2}\n\n");
 }
 
 fn get_min_line_instructions(line: &str) -> usize {
@@ -24,29 +26,17 @@ fn get_min_line_instructions(line: &str) -> usize {
 
     let mut valid_indices;
     for instruction_length in min_length..line.len() + 1 {
-        //println!("instr length: {instruction_length}");
         valid_indices = 0;
         for instruction_index in 0..instruction_length {
-            //println!("instr index: {instruction_index}");
             let character: char = line
                 .chars()
                 .skip(instruction_index)
                 .step_by(instruction_length)
-                .fold('?', |char, next| {
-                    //println!("current: {char}; next: {next}");
-                    match char {
-                        '?' => next,
-                        '!' => '!',
-                        _ => {
-                            if next == char || next == '?' {
-                                char
-                            } else {
-                                '!'
-                            }
-                        }
-                    }
+                .fold('?', |char, next| match char {
+                    '?' => next,
+                    c if c == next || next == '?' => c,
+                    _ => '!',
                 });
-            //println!("{character}");
             if character == '!' {
                 break;
             }

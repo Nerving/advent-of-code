@@ -1,7 +1,5 @@
 const INPUT: &str = include_str!("../../inputs/day03.txt");
 
-// assumes rectangular input
-
 fn main() {
     // part1_simple();
     filter(filter_input(INPUT));
