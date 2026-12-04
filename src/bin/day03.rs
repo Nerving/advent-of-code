@@ -34,7 +34,9 @@ fn filter(parsed_input: Vec<Vec<isize>>) -> (isize, isize) {
     let mut squares = 0;
 
     for top_row in 0..height - 1 {
-        if parsed_input[top_row].is_empty() {continue;}
+        if parsed_input[top_row].is_empty() {
+            continue;
+        }
         for top_left in 0..parsed_input[top_row].len() - 1 {
             for top_right in top_left + 1..parsed_input[top_row].len() {
                 let left_index = parsed_input[top_row][top_left];
@@ -136,7 +138,7 @@ mod tests {
 
     #[test]
     fn test_basic3() {
-        let grid = vec![vec![2], vec![], vec![0,4], vec![0], vec![2]];
+        let grid = vec![vec![2], vec![], vec![0, 4], vec![0], vec![2]];
         let (part1, part2) = filter(grid);
         println!("part1: {}\npart2: {}", part1, part2);
         assert!(part1 == 0);
@@ -154,30 +156,52 @@ mod tests {
 
     #[test]
     fn test_advanced1() {
-        let grid = vec![vec![0,3,6], vec![], vec![], vec![0,3,6], vec![], vec![], vec![0,3,6]];
+        let grid = vec![
+            vec![0, 3, 6],
+            vec![],
+            vec![],
+            vec![0, 3, 6],
+            vec![],
+            vec![],
+            vec![0, 3, 6],
+        ];
         let (part1, part2) = filter(grid);
         println!("part1: {}\npart2: {}", part1, part2);
         assert!(part1 == 5);
         assert!(part2 == 6);
-    }   
+    }
 
     #[test]
     fn test_advanced2() {
-        let grid = vec![vec![2], vec![4], vec![1,6], vec![3], vec![0,5], vec![2], vec![4]];
+        let grid = vec![
+            vec![2],
+            vec![4],
+            vec![1, 6],
+            vec![3],
+            vec![0, 5],
+            vec![2],
+            vec![4],
+        ];
         let (part1, part2) = filter(grid);
         println!("part1: {}\npart2: {}", part1, part2);
         assert!(part1 == 0);
         assert!(part2 == 6);
-    }   
+    }
 
     #[test]
     fn test_advanced3() {
-        let grid = vec![vec![0,2,3,4], vec![1,2,4], vec![0,1,3,4], vec![1,3], vec![1,2,4]];
+        let grid = vec![
+            vec![0, 2, 3, 4],
+            vec![1, 2, 4],
+            vec![0, 1, 3, 4],
+            vec![1, 3],
+            vec![1, 2, 4],
+        ];
         let (part1, part2) = filter(grid);
         println!("part1: {}\npart2: {}", part1, part2);
         assert!(part1 == 1);
         assert!(part2 == 5);
-    }   
+    }
 }
 
 // fn part1_simple() {
