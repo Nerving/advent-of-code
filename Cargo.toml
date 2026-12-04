@@ -1,6 +1,8 @@
-[package]
-name = "advent_of_code_2026"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+members = ["2026"]
+resolver = "3"
 
-[dependencies]
+[workspace.package]
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Nerving/advent-of-code"
