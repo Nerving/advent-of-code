@@ -46,7 +46,7 @@ fn get_min_line_instructions(line: &str) -> usize {
             return instruction_length;
         }
     }
-    todo!()
+    unreachable!("for loop should always find an length")
 }
 
 #[cfg(test)]

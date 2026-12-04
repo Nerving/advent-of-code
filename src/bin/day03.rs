@@ -96,7 +96,7 @@ fn filter(parsed_input: Vec<Vec<isize>>) -> (isize, isize) {
     let squares_total = squares + (squares2 / 2);
     println!("Part 2\n-------\nNumber of squares:\n{squares_total}\n\n");
 
-    return (squares, squares_total);
+    (squares, squares_total)
 }
 
 fn get_offsets(top_corner: (isize, isize), snd_corner: (isize, isize)) -> (isize, isize) {
