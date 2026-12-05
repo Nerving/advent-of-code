@@ -83,7 +83,7 @@ fn main() {
 
     let sum_p2: u32 = checked.iter().sum();
 
-    println!("Part 1\n-------\nSum of reachable numbers:\n{sum_p2}\n\n");
+    println!("Part 2\n-------\nSum of reachable numbers:\n{sum_p2}\n\n");
 }
 
 fn do_loop(buttons: &Vec<Button>, set: &mut HashSet<u32>, checked: &mut HashSet<u32>, part2: bool) {
