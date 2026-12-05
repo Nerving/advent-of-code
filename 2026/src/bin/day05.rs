@@ -88,7 +88,7 @@ fn main() {
 
 fn do_loop(buttons: &Vec<Button>, set: &mut HashSet<u32>, checked: &mut HashSet<u32>, part2: bool) {
     let mut to_add = Vec::new();
-    let mut to_remove = HashSet::new();
+    let mut to_remove = Vec::new();
     for number in set.iter() {
         for button in buttons {
             let button_output = button.press(*number);
@@ -102,9 +102,11 @@ fn do_loop(buttons: &Vec<Button>, set: &mut HashSet<u32>, checked: &mut HashSet<
         }
 
         checked.insert(*number);
-        to_remove.insert(*number);
+        to_remove.push(*number);
     }
 
     set.extend(to_add);
-    set.retain(|number| !to_remove.contains(number));
+    for number in to_remove {
+        set.remove(&number);
+    }
 }
