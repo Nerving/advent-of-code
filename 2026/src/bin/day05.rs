@@ -64,20 +64,47 @@ fn main() {
         .collect();
 
     let mut set: HashSet<u32> = HashSet::from([0]);
+    let mut checked: HashSet<u32> = HashSet::new();
 
     for _ in 0..STEPS {
-        let mut step_set: HashSet<u32> = HashSet::new();
-
-        for number in set.iter() {
-            for button in &buttons {
-                step_set.insert(button.press(*number));
-            }
-        }
-
-        set.extend(step_set);
+        do_loop(&buttons, &mut set, &mut checked, false);
     }
 
-    let sum_p1: u32 = set.iter().sum();
+    let sum_p1: u32 = set.iter().sum::<u32>() + checked.iter().sum::<u32>();
 
     println!("Part 1\n-------\nSum of reachable numbers:\n{sum_p1}\n\n");
+
+    set.retain(|number| *number < 10000);
+    checked.retain(|number| *number < 10000);
+
+    while !set.is_empty() {
+        do_loop(&buttons, &mut set, &mut checked, true);
+    }
+
+    let sum_p2: u32 = checked.iter().sum();
+
+    println!("Part 1\n-------\nSum of reachable numbers:\n{sum_p2}\n\n");
+}
+
+fn do_loop(buttons: &Vec<Button>, set: &mut HashSet<u32>, checked: &mut HashSet<u32>, part2: bool) {
+    let mut to_add = Vec::new();
+    let mut to_remove = HashSet::new();
+    for number in set.iter() {
+        for button in buttons {
+            let button_output = button.press(*number);
+            if part2 && button_output > 9999 {
+                continue;
+            }
+            if checked.contains(&button_output) {
+                continue;
+            }
+            to_add.push(button_output);
+        }
+
+        checked.insert(*number);
+        to_remove.insert(*number);
+    }
+
+    set.extend(to_add);
+    set.retain(|number| !to_remove.contains(number));
 }
